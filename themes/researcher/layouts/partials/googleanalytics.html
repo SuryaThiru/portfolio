@@ -1,18 +1,38 @@
-{{- $pc := .Site.Config.Privacy.GoogleAnalytics -}}
-{{- if not $pc.Disable }}{{ with .Site.GoogleAnalytics -}}
+{{- /* Determine privacy config (if any) from site config (use global `site`) */ -}}
+{{- $pc := site.Config.Privacy.GoogleAnalytics -}}
+{{- $disable := false -}}
+{{- $respectDoNotTrack := false -}}
+{{- if $pc -}}
+	{{- if $pc.Disable }}{{ $disable = true }}{{- end -}}
+	{{- if $pc.RespectDoNotTrack }}{{ $respectDoNotTrack = true }}{{- end -}}
+{{- end -}}
+
+{{- /* Find a Google Analytics ID from possible places in a safe way */ -}}
+{{- $ga := "" -}}
+{{- with site.Config.Services.GoogleAnalytics -}}
+	{{- if .ID }}{{ $ga = .ID }}{{- end -}}
+{{- end -}}
+{{- if not $ga }}
+	{{- with site.Params.googleAnalytics }}{{ $ga = . }}{{- end -}}
+{{- end }}
+{{- if not $ga }}
+	{{- with site.Params.google_analytics }}{{ $ga = . }}{{- end -}}
+{{- end }}
+
+{{- /* Only render analytics if not disabled and we have an ID */ -}}
+{{- if and (not $disable) $ga }}
 <script>
-{{- if not $pc.RespectDoNotTrack -}}
+{{- if not $respectDoNotTrack }}
 var doNotTrack = false;
-{{- else -}}
+{{- else }}
 var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
 var doNotTrack = (dnt == "1" || dnt == "yes");
-{{- end -}}
+{{- end }}
 if (!doNotTrack) {
-	window.dataLayer = window.dataLayer || [];
-	function gtag(){dataLayer.push(arguments);}
-	gtag('js', new Date());
-	gtag('config', '{{ site.Config.Services.GoogleAnalytics.ID }}');
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+		gtag('config', '{{ $ga }}');
 }
 </script>
-{{- end -}}
-{{- end -}}
+{{- end }}

@@ -29,12 +29,12 @@ Vellore, June 2016 - May 2020
 ### GenAI Data Scientist
 **CVS Health**, Boston, June 2024 - Current
 
-Building LLM-powered interfaces for large-scale document databases.
+Building production-scale RAG systems, evaluation frameworks, and AI-powered applications that drive measurable business impact at CVS Health
 
 ### Graduate Research Assistant
 **SuppyTrace, Northeastern University**, Boston, December 2022 - June 2024
 
-Assisting Dr. Shawn Bhimani in the supply chain datahub project with identifying forced labour in supply chain data
+Assisted Dr. Shawn Bhimani in the supply chain datahub project with identifying forced labour in supply chain data
 
 ### Data Science Intern
 **Fidelity Investments (FCAT)**, Boston, June 2023 - August 2023
