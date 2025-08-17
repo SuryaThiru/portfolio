@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - clean-up-2025
 
 env:
   REMOTE: SuryaThiru/SuryaThiru.github.io.git
