@@ -32,4 +32,5 @@ jobs:
         with:
           personal_token: ${{ secrets.TOKEN }}
           external_repository: SuryaThiru/SuryaThiru.github.io
+          publish_branch: master
           publish_dir: ./public
