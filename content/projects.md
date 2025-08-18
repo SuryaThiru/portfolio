@@ -31,6 +31,10 @@ desc="ML benchmarking library based on [PMLB](https://github.com/EpistasisLab/pm
 
 {{<project-desc image_url="https://github.com/SuryaThiru/ResearchLens/raw/main/experiments/screenshot.png" github="https://github.com/SuryaThiru/ResearchLens" desc="ResearchLens is an AI paper-reading assistant that helps understand complex academic papers by combining powerful LLMs with reference management and math explanation.">}}
 
+#### Active Object Detection
+
+{{<project-desc image_url="https://i.ibb.co/Rpd32CKL/active-object.png" github="https://drive.google.com/file/d/1zxQGCavl2lUYnoDg7I2WnphV4x0fnO2W/view?usp=sharing" desc="Master’s research project with Dr. Ehsan Elhamifar on low-supervised methods for egocentric hand-object detection with a DINOv2 ViT / JEPA backend and spatio-temporal interaction classifier.">}}
+
 #### ProtoIE
 {{<project-desc image_url="https://raw.githubusercontent.com/oscarknagg/few-shot/master/assets/proto_nets_diagram.png" github="https://github.com/SuryaThiru/ProtoIE" desc="Few-shot learning for information extraction in visual documents with prototypical networks.">}}
 
