@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - main
-      - clean-up-2025
+      - cicd-2025
 
 env:
   REMOTE: SuryaThiru/SuryaThiru.github.io.git
@@ -12,18 +12,28 @@ env:
   TOKEN: ${{ secrets.TOKEN }}
 
 jobs:
-  build:
-
-    runs-on: ubuntu-latest
-
+  deploy:
+    runs-on: ubuntu-22.04
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}
     steps:
-      - name: 🛎 Check out master
-        uses: actions/checkout@master
+      - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
-          # if your chosen Hugo theme is a submodule
-          submodules: true
-      - name: 🚀 Build and deploy
-        env:
-          HUGO_ARGS: '--minify --cleanDestinationDir'
-        uses: victoriadrake/hugo-remote@master
+          submodules: true  # Fetch Hugo themes (true OR recursive)
+          fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.119.0'
+          # extended: true
+
+      - name: Build
+        run: hugo --minify
+
+      - name: Deploy
+        uses: peaceiris/actions-gh-pages@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
